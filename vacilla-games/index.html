@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vacilla Games · Jeux de réflexion avec Vacilla</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<meta name="robots" content="noindex">
+<meta name="description" content="Vacilla Games, studio de BIDI. Tumbang et Tumbang : Inversion, des jeux de réflexion avec Vacilla, la petite IA qui se moque, bluffe et ne lâche jamais rien.">
+<meta property="og:title" content="Vacilla Games · Jeux de réflexion avec Vacilla">
+<meta property="og:description" content="Vacilla Games, studio de BIDI. Tumbang et Tumbang : Inversion, des jeux de réflexion avec Vacilla, la petite IA qui se moque, bluffe et ne lâche jamais rien.">
+
+<meta name="theme-color" content="#0d0d2b">
+
+<style>
+:root{--bg:#0d0d2b;--bg2:#16163f;--card:#1c1c4a;--line:rgba(255,255,255,.09);--txt:#eef0ff;--mut:#a9acd6;--gold:#f6b93b;--teal:#3fe0d0;--orange:#ff7a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent 51%),
+radial-gradient(1.5px 1.5px at 40% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 58%,#fff8 50%,transparent 51%),
+radial-gradient(1.5px 1.5px at 22% 88%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 60% 40%,#fff6 50%,transparent 51%),
+radial-gradient(1px 1px at 94% 90%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 5% 50%,#fff6 50%,transparent 51%),
+radial-gradient(900px 600px at 80% -10%,#3b2a8a55,transparent 70%),radial-gradient(800px 600px at -10% 40%,#13506055,transparent 70%),var(--bg)}
+a{color:var(--gold)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:#0d0d2bcc;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand img{height:46px;width:auto}
+nav{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+nav a{color:var(--txt);text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:999px}
+nav a:hover{background:#ffffff14}
+nav a.lang{border:1px solid var(--line);color:var(--mut);font-size:13px}
+.hero{padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{color:var(--teal);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:14px 0 18px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mut);max-width:560px}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;background:var(--gold);color:#1a1440;box-shadow:0 8px 24px #f6b93b40;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid #ffffff33;box-shadow:none}
+.hero-robot{position:relative;justify-self:center}
+.hero-robot img{width:min(380px,80vw);animation:float 5s ease-in-out infinite;filter:drop-shadow(0 30px 40px #0008)}
+.hero-robot:after{content:"";position:absolute;left:15%;right:15%;bottom:-10px;height:30px;background:radial-gradient(closest-side,#f6b93b44,transparent);filter:blur(6px)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+section{padding:60px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--mut);font-size:17px;max-width:640px}
+.game{background:linear-gradient(180deg,var(--card),#15153a);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:34px}
+.game .banner{width:100%;aspect-ratio:1024/500;object-fit:cover}
+.game .body{padding:34px}
+.game .head{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.game .head img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 20px #0007}
+.game h3{font-size:30px;font-weight:800;line-height:1.1}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:6px}
+.tag.teal{background:#3fe0d022;color:var(--teal)}.tag.orange{background:#ff7a4522;color:var(--orange)}
+.game p{color:#d4d6f5;font-size:17px;max-width:760px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.feat{background:#ffffff08;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.feat b{display:block;font-size:16px;margin-bottom:4px}
+.feat span{color:var(--mut);font-size:15px}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.shots img{height:440px;width:auto;border-radius:22px;border:1px solid var(--line);scroll-snap-align:start;flex:none;box-shadow:0 14px 30px #0006}
+.inv-hero{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:center;padding:34px 34px 0}
+.inv-hero img{border-radius:24px;box-shadow:0 0 60px #ff7a4533}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.store{font-size:14px;font-weight:700;padding:8px 14px;border-radius:12px;background:#ffffff0d;border:1px solid var(--line);color:var(--mut)}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.panel h3{font-size:21px;margin-bottom:8px}
+.panel p{color:var(--mut)}
+.mail{font-size:clamp(18px,3vw,26px);font-weight:800;word-break:break-all;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+footer .by{display:flex;align-items:center;gap:10px}
+footer .by img{width:34px;height:34px}
+footer a{color:var(--mut)}
+.doc{max-width:780px;margin:0 auto;padding:56px 22px}
+.doc h1{font-size:clamp(32px,5vw,46px)}
+.doc .meta{color:var(--mut);margin-bottom:26px}
+.doc h2{font-size:22px;margin:30px 0 6px;color:var(--gold)}
+.doc p{color:#d8daf6;font-size:17px}
+.doc .switch{display:flex;gap:8px;margin:8px 0 30px}
+.doc hr{border:0;border-top:1px solid var(--line);margin:60px 0}
+.doc .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 28px 28px}
+.btn svg{vertical-align:-4px;margin-right:4px}
+.hero-vid{position:relative;justify-self:center;width:min(340px,80vw)}
+.hero-vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:34px;border:1px solid #ffffff22;box-shadow:0 30px 80px #000a,0 0 80px #f6b93b22;display:block;background:#111}
+.hero-vid .logo-badge{position:absolute;left:-90px;bottom:24px;width:260px;filter:drop-shadow(0 10px 20px #000c);animation:float 6s ease-in-out infinite}
+.about{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.about .feats{grid-template-columns:1fr 1fr}
+.game video.banner{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+.cardrow{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center;background:radial-gradient(600px 300px at 0% 50%,#f6b93b22,transparent),var(--card)}
+.cardvid video{width:100%;border-radius:16px;box-shadow:0 20px 50px #000a,0 0 50px #f6b93b44;display:block}
+.panel.insta{background:linear-gradient(135deg,#833ab433,#fd1d1d22,#fcb04533),var(--card)}
+.bandeau{position:relative;width:100%;height:min(56.25vw,78vh);min-height:220px;overflow:hidden;background:#0d0d2b}
+.bandeau video{width:100%;height:100%;object-fit:cover;display:block}
+.bandeau:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.bandeau-cta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;border:1px solid #ffffff33;color:#fff;text-decoration:none;font-size:22px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.stars{position:fixed;left:0;right:0;top:0;height:300vh;z-index:-1;pointer-events:none;will-change:transform}
+.stars.s1{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 140px 90px,#fffa 50%,transparent 51%),radial-gradient(2px 2px at 260px 200px,#f6b93b88 50%,transparent 51%);background-size:320px 280px}
+.stars.s2{background-image:radial-gradient(2.5px 2.5px at 60px 120px,#ffffffcc 50%,transparent 51%),radial-gradient(2px 2px at 380px 40px,#3fe0d0aa 50%,transparent 51%);background-size:520px 460px}
+.bandeau-in{position:absolute;inset:0;will-change:transform,opacity}
+.hero-vid,.hero-robot,.cardvid,[data-speed]{will-change:transform}
+@media (max-width:820px){.about,.cardrow{grid-template-columns:1fr}.about .feats{grid-template-columns:1fr}.hero-vid{display:none}.hero-vid .logo-badge{left:-30px;width:140px}.about .hero-robot{display:none}.cardvid{max-width:240px;margin:0 auto}.hero .wrap,.inv-hero,.studio{grid-template-columns:1fr}.hero{padding-top:40px}.hero-robot{order:-1}.hero-robot img{width:220px}.game .body{padding:24px}.inv-hero{padding:24px 24px 0}.inv-hero img{max-width:260px}.shots img{height:360px}nav a{padding:6px 8px;font-size:14px}nav .hide-m{display:none}.brand img{height:36px}}
+.betas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+@media(max-width:760px){.betas{grid-template-columns:1fr}}
+.nv{margin-top:26px;padding:22px;border-radius:20px;border:1px solid #ff9a3c55;background:linear-gradient(135deg,#ff9a3c18,#ffffff05)}
+.nv h3{margin:10px 0 6px}
+.nv p{color:var(--mut);margin-bottom:16px}
+.shots video{height:440px;width:auto;border-radius:22px;border:1px solid var(--line);scroll-snap-align:start;flex:none;box-shadow:0 14px 30px #0006;background:#000}
+@media(max-width:760px){.shots video{height:360px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#"><img src="../img/c500294034.webp" alt="Vacilla Games" width="360" height="165"></a>
+<nav>
+<a class="hide-m" href="#studio">Le studio</a>
+<a class="hide-m" href="#jeux">Nos jeux</a>
+<a class="hide-m" href="#contact">Contact</a>
+<a href="../vacilla-games/confidentialite/">Confidentialité</a>
+
+</nav></div></header>
+<div class="stars s1" data-speed="-0.15" aria-hidden="true"></div><div class="stars s2" data-speed="-0.35" aria-hidden="true"></div>
+<main>
+<div class="bandeau"><div class="bandeau-in" data-speed="0.45" data-fade="1"><video class="" src="../img/44716722a4.mp4" autoplay muted loop playsinline preload="metadata"></video></div><a class="bandeau-cta" href="#studio" aria-label="Découvrir le studio">↓</a></div>
+<section class="hero"><div class="wrap">
+<div>
+<div class="kicker">Studio de jeux · BIDI</div>
+<h1>Vacilla Games, le studio qui fait <em>basculer</em> vos parties.</h1>
+<p class="lead">Nous créons des jeux de réflexion pour téléphone, pleins de surprises, avec une héroïne qui ne tient pas en place : Vacilla, une petite IA sur une roue, moqueuse et un peu tricheuse.</p>
+<div class="btns"><a class="btn" href="#studio">Découvrir le studio</a><a class="btn ghost" href="https://www.instagram.com/vacillagames/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Suivre sur Instagram</a></div>
+</div>
+<div class="hero-vid" data-speed="-0.08"><video class="" src="../img/9b79307039.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+</div></section>
+
+<section id="studio"><div class="wrap">
+<div class="about">
+<div><h2>Le studio</h2><p class="sub">Vacilla Games est le studio de jeux vidéo de BIDI. Une petite équipe, de grandes idées, et une règle : que chaque partie vous surprenne.</p><div class="feats"><div class="feat"><b>Des jeux de réflexion</b><span>Des règles simples, des retournements fous : le hasard crée et défait tout, il ne vous reste que votre esprit.</span></div><div class="feat"><b>Une héroïne, Vacilla</b><span>Elle vous parle, vous aide, vous ment parfois. Elle est au cœur de chacun de nos jeux.</span></div><div class="feat"><b>Fait avec soin</b><span>Voix, musiques, cartes à collectionner : chaque détail est pensé pour le plaisir de jouer.</span></div><div class="feat"><b>Respect des joueurs</b><span>Pas de publicité, pas de traceur, aucune donnée personnelle collectée.</span></div></div></div>
+<div class="hero-robot" data-speed="-0.12"><img src="../img/269a253ba6.webp" alt="Vacilla" width="520" height="653"></div>
+</div>
+</div></section>
+
+<section id="jeux"><div class="wrap">
+<h2>Nos jeux</h2>
+<p class="sub">Deux jeux, une même héroïne : Vacilla. Sur iPhone, iPad et Android.</p>
+
+<article class="game">
+<video class="banner" src="../img/f9b2f0ccc9.mp4" autoplay muted loop playsinline preload="metadata"></video>
+<div class="body">
+<div class="head"><img src="../img/363dc1587b.webp" alt="" width="256" height="256"><div><h3>Tumbang</h3><span class="tag teal">Duel de réflexion</span></div></div>
+<p>Un duel dans une arène de verre qui flotte dans l&#x27;espace. Lancez vos prismes, alignez-en trois ou plus pour les faire exploser, et faites perdre des points de vie à Vacilla. Toutes les quelques manches, le Noyau tremble… puis l&#x27;univers bascule : TUMBANG !</p>
+<div class="feats"><div class="feat"><b>Visez la cible</b><span>Tombez pile sur la cible de la manche : dégâts doublés.</span></div><div class="feat"><b>La bascule</b><span>Tout tombe d&#x27;un côté et les alignements explosent en chaîne.</span></div><div class="feat"><b>Six astres</b><span>Météore, comète, pulsar, trou noir… viennent tout déranger.</span></div><div class="feat"><b>50 univers</b><span>Orbite, Gravité, Singularité. Gratuit pour commencer.</span></div></div>
+<div class="shots"><img loading="lazy" src="../img/318dd4acff.webp" alt="Tumbang" width="480" height="960"><img loading="lazy" src="../img/9593eefcf8.webp" alt="Tumbang" width="480" height="960"><img loading="lazy" src="../img/de8cc2db1f.webp" alt="Tumbang" width="480" height="960"><img loading="lazy" src="../img/8586ece053.webp" alt="Tumbang" width="480" height="960"></div>
+<div class="stores"><span class="store">Android</span><span class="store">iPhone</span><span class="store">Sans publicité · Sans connexion · Français et anglais</span></div>
+</div></article>
+
+<article class="game">
+<div class="inv-hero"><img data-speed="-0.05" src="../img/d9ef38230a.webp" alt="Tumbang : Inversion" width="720" height="720">
+<div><div class="head" style="margin-bottom:10px"><img src="../img/fe6e602239.webp" alt="" width="256" height="256"><div><h3>Tumbang : Inversion</h3><span class="tag orange">Labyrinthe et énigmes</span></div></div>
+<p>Il fut un temps où les prismes n&#x27;étaient qu&#x27;un jeu… Cette fois, c&#x27;est VOUS dans le prisme. Trouvez le code, sortez du labyrinthe qui bouge sans cesse, et méfiez-vous de Vacilla : dans les prismes calmes, elle vous aide. Dans les prismes de la gardienne… elle vous ment.</p></div></div>
+<div class="body">
+<div class="feats"><div class="feat"><b>Le labyrinthe bouge</b><span>Les salles changent pendant que vous cherchez la sortie.</span></div><div class="feat"><b>Le code de sortie</b><span>Retenez les voyants : les faux codes ressemblent au vrai.</span></div><div class="feat"><b>Aide ou mensonge ?</b><span>Vacilla vous guide… ou vous piège.</span></div><div class="feat"><b>Une carte par sortie</b><span>Unique et numérotée. Vacilla libérée ou furieuse ?</span></div></div>
+<div class="shots"><img loading="lazy" src="../img/3b4b0432b3.webp" alt="Tumbang : Inversion" width="480" height="1043"><img loading="lazy" src="../img/ea5f2aa601.webp" alt="Tumbang : Inversion" width="480" height="1043"><img loading="lazy" src="../img/9bccf8c1fe.webp" alt="Tumbang : Inversion" width="480" height="1043"><img loading="lazy" src="../img/7c9cf220c5.webp" alt="Tumbang : Inversion" width="480" height="1043"></div>
+<div class="nv"><span class="tag orange">Bientôt</span><h3>Une nouvelle version arrive</h3>
+<p>Suite à nos tests internes et à vos premiers retours, nous avons entièrement refondu le jeu : un cœur de jeu revu, des graphismes améliorés… et quelques surprises. Nos équipes travaillent tout le week-end pour un déploiement en début de semaine prochaine. Images du jeu en cours de développement.</p>
+<div class="shots"><video src="../img/2d87ef00b0.mp4" autoplay muted loop playsinline></video><img loading="lazy" src="../img/0613af82cd.webp" alt="Le cube de verre" width="350" height="757"><img loading="lazy" src="../img/40f165cfd6.webp" alt="Une trappe et son code" width="350" height="757"><img loading="lazy" src="../img/b77a38d656.webp" alt="Le pont dans le cube" width="350" height="757"><img loading="lazy" src="../img/5c5526eb3d.webp" alt="Vacilla vous guide" width="350" height="757"></div></div>
+<div class="stores"><span class="store">iPhone et iPad</span><span class="store">Sans publicité · Sans connexion · Français et anglais</span></div>
+</div></article>
+</div></section>
+
+<section><div class="wrap">
+<div class="cardrow panel">
+<div class="cardvid" data-speed="-0.06"><video class="" src="../img/f92ff51795.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+<div><h2>Des cartes à collectionner</h2><p class="sub">Dans nos jeux, chaque exploit vous rapporte une carte unique et numérotée. La plus rare : la carte dorée de Vacilla.</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="studio">
+<div class="panel insta"><h2>Suivez Vacilla</h2><p class="sub" style="margin-bottom:20px">Coulisses, nouveautés, vidéos et sorties de jeux : tout se passe sur notre Instagram.</p><a class="btn" href="https://www.instagram.com/vacillagames/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> @vacillagames</a></div>
+<div class="panel"><h2>Contact</h2><p class="sub" style="margin-bottom:18px">Une question, un souci avec un jeu, une idée ? Écrivez-nous, on répond avec plaisir.</p><a class="mail" href="mailto:vacillagames@bidi-company.com">vacillagames@bidi-company.com</a><p style="margin-top:18px"><a href="../vacilla-games/confidentialite/">Lire la politique de confidentialité →</a></p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="by"><img src="../img/b26a6020d4.webp" alt="BIDI" width="160" height="160"><span>© 2026 Vacilla Games, un studio de BIDI</span></div>
+<div><a href="https://www.instagram.com/vacillagames/" target="_blank" rel="noopener">Instagram @vacillagames</a> · <a href="../vacilla-games/confidentialite/">Confidentialité</a> · <a href="mailto:vacillagames@bidi-company.com">vacillagames@bidi-company.com</a></div>
+</div></footer>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[].slice.call(document.querySelectorAll('[data-speed]')),t=false;
+function f(){t=false;var y=scrollY,h=innerHeight;els.forEach(function(e){var sp=+e.dataset.speed,base;
+if(e.classList.contains('stars')||e.dataset.fade){base=y}else{var r=e.parentNode.getBoundingClientRect();base=(r.top+r.height/2-h/2)*-1}
+e.style.transform='translate3d(0,'+(base*sp).toFixed(1)+'px,0)';if(e.dataset.fade){e.style.opacity=Math.max(0,1-y/(h*0.9)).toFixed(3)}})}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();
+</script>
+</body></html>
