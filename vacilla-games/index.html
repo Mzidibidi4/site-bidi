@@ -57,7 +57,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:800;letter-spacin
 .game .head img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 20px #0007}
 .game h3{font-size:30px;font-weight:800;line-height:1.1}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:6px}
-.tag.teal{background:#3fe0d022;color:var(--teal)}.tag.orange{background:#ff7a4522;color:var(--orange)}
+.tag.teal{background:#3fe0d022;color:var(--teal)}.tag.orange{background:#ff7a4522;color:var(--orange)}.tag.violet{background:#a78bfa22;color:#c4b0ff}
 .game p{color:#d4d6f5;font-size:17px;max-width:760px}
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
 .feat{background:#ffffff08;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -65,6 +65,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:800;letter-spacin
 .feat span{color:var(--mut);font-size:15px}
 .shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
 .shots img{height:440px;width:auto;border-radius:22px;border:1px solid var(--line);scroll-snap-align:start;flex:none;box-shadow:0 14px 30px #0006}
+.shots.large img{height:260px}
 .inv-hero{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:center;padding:34px 34px 0}
 .inv-hero img{border-radius:24px;box-shadow:0 0 60px #ff7a4533}
 .stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
@@ -150,7 +151,7 @@ footer a{color:var(--mut)}
 
 <section id="jeux"><div class="wrap">
 <h2>Nos jeux</h2>
-<p class="sub">Deux jeux, une même héroïne : Vacilla. Sur iPhone, iPad et Android.</p>
+<p class="sub">Trois jeux, une même héroïne : Vacilla. Sur iPhone, iPad et Android.</p>
 
 <article class="game">
 <video class="banner" src="../img/f9b2f0ccc9.mp4" autoplay muted loop playsinline preload="metadata"></video>
@@ -169,10 +170,17 @@ footer a{color:var(--mut)}
 <div class="body">
 <div class="feats"><div class="feat"><b>Le labyrinthe bouge</b><span>Les salles changent pendant que vous cherchez la sortie.</span></div><div class="feat"><b>Le code de sortie</b><span>Retenez les voyants : les faux codes ressemblent au vrai.</span></div><div class="feat"><b>Aide ou mensonge ?</b><span>Vacilla vous guide… ou vous piège.</span></div><div class="feat"><b>Une carte par sortie</b><span>Unique et numérotée. Vacilla libérée ou furieuse ?</span></div></div>
 <div class="shots"><img loading="lazy" src="../img/3b4b0432b3.webp" alt="Tumbang : Inversion" width="480" height="1043"><img loading="lazy" src="../img/ea5f2aa601.webp" alt="Tumbang : Inversion" width="480" height="1043"><img loading="lazy" src="../img/9bccf8c1fe.webp" alt="Tumbang : Inversion" width="480" height="1043"><img loading="lazy" src="../img/7c9cf220c5.webp" alt="Tumbang : Inversion" width="480" height="1043"></div>
-<div class="nv"><span class="tag orange">Bientôt</span><h3>Une nouvelle version arrive</h3>
-<p>Suite à nos tests internes et à vos premiers retours, nous avons entièrement refondu le jeu : un cœur de jeu revu, des graphismes améliorés… et quelques surprises. Nos équipes travaillent tout le week-end pour un déploiement en début de semaine prochaine. Images du jeu en cours de développement.</p>
-<div class="shots"><video src="../img/2d87ef00b0.mp4" autoplay muted loop playsinline></video><img loading="lazy" src="../img/0613af82cd.webp" alt="Le cube de verre" width="350" height="757"><img loading="lazy" src="../img/40f165cfd6.webp" alt="Une trappe et son code" width="350" height="757"><img loading="lazy" src="../img/b77a38d656.webp" alt="Le pont dans le cube" width="350" height="757"><img loading="lazy" src="../img/5c5526eb3d.webp" alt="Vacilla vous guide" width="350" height="757"></div></div>
 <div class="stores"><span class="store">iPhone et iPad</span><span class="store">Sans publicité · Sans connexion · Français et anglais</span></div>
+</div></article>
+
+<article class="game">
+<img class="banner" src="../img/20a8517d13.webp" alt="Vortex" width="1024" height="500">
+<div class="body">
+<div class="head"><img src="../img/4b1e07612f.webp" alt="" width="256" height="256"><div><h3>Vortex</h3><span class="tag violet">Course de motos</span></div></div>
+<p>Des motos néon, des pistes suspendues dans le cosmos, et des bonus pour bousculer la course. Choisissez votre pilote, prenez le bon virage… et gardez un œil sur Vacilla.</p>
+<div class="feats"><div class="feat"><b>Des mondes cosmiques</b><span>Des pistes de lumière, chacune dans son univers.</span></div><div class="feat"><b>Plusieurs façons de jouer</b><span>Course, Chrono, Bataille, Sans fin, Miroir… et un mode Histoire.</span></div><div class="feat"><b>Choisissez votre pilote</b><span>Kael, Lyra, Zéro… les autres se débloquent en jouant.</span></div><div class="feat"><b>Entre amis</b><span>Créez un salon, partagez son code, courez jusqu'à huit.</span></div></div>
+<div class="shots large"><img loading="lazy" src="../img/390133157a.webp" alt="Une course dans Vortex" width="1092" height="546"><img loading="lazy" src="../img/5b7ee07539.webp" alt="Le choix du pilote" width="1092" height="546"><img loading="lazy" src="../img/70df2f7a48.webp" alt="Le salon, entre amis" width="1092" height="546"><img loading="lazy" src="../img/5324391ebe.webp" alt="Le choix du circuit" width="1092" height="546"></div>
+<div class="stores"><span class="store">Bientôt</span><span class="store">iPhone</span><span class="store">Android</span></div>
 </div></article>
 </div></section>
 
